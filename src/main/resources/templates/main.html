@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+    <html lang="ko" xmlns:th="http://www.thymeleaf.org">
+        <head>
+            <meta charset="UTF-8">
+            <title>EveryFind 메인</title>
+        </head>
+        <body>
+            <h1>EveryFind</h1>
+
+            <h3>게시판을 선택하세요.</h3>
+
+            <button type="button" onclick="location.href='/lost/items/new'">
+                분실물 게시판
+            </button>
+
+            <button type="button" onclick="location.href='/found/items/new'">
+                습득물 게시판
+            </button>
+
+            <form action="/logout" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button type="submit">로그아웃</button>
+            </form>
+        </body>
+</html>

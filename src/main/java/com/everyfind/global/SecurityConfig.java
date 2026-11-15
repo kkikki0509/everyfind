@@ -20,10 +20,14 @@ public class SecurityConfig {
                 ).formLogin(form -> form // 로그인 방식 설정
                         .loginPage("/members/login")
                         .loginProcessingUrl("/login")
-                        .defaultSuccessUrl("/members/login?success", true)
+                        .defaultSuccessUrl("/main", true)
                         .failureUrl("/members/login?error")
                         .permitAll()
-                );
+                ).logout(logout -> logout
+                    .logoutUrl("/logout")
+                    .logoutSuccessUrl("/members/login")
+                    .invalidateHttpSession(true)
+        );
 
         return http.build();
     }

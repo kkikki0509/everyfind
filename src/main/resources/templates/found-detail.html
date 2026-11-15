@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>습득물 상세 조회</title>
+
+    <style>
+        body {
+            margin: 30px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        th, td {
+            padding: 10px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+
+        thead th {
+            background-color: #f2f2f2;
+        }
+
+        .button-area {
+            margin-bottom: 30px;
+        }
+
+        .button-area button {
+            margin-right: 5px;
+        }
+
+        #editForm {
+            margin-bottom: 30px;
+            padding: 15px;
+            border: 1px solid #ccc;
+        }
+
+        #editForm input {
+            display: block;
+            margin: 8px 0 15px;
+            padding: 6px;
+            width: 300px;
+        }
+    </style>
+</head>
+
+<body>
+    <h3>습득물 상세</h3>
+
+    <!-- 습득물 상세 정보 -->
+    <table>
+        <thead>
+            <tr>
+                <th>항목</th>
+                <th>내용</th>
+            </tr>
+        </thead>
+
+        <tbody id="foundItem">
+            <tr>
+                <td colspan="2">불러오는 중...</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- 게시물 수정 및 삭제 버튼 -->
+    <div class="button-area">
+        <button type="button" id="editButton">수정</button>
+        <button type="button" id="deleteButton">삭제</button>
+    </div>
+
+    <!-- 게시물 수정 -->
+    <form id="editForm" hidden>
+        <h3>습득물 수정</h3>
+
+        <label>제목</label>
+        <input type="text" id="editTitle" required>
+
+        <label>카테고리</label>
+        <input type="text" id="editCategory" required>
+
+        <label>습득 장소</label>
+        <input type="text" id="editFoundPlace" required>
+
+        <label>특징</label>
+        <input type="text" id="editFeature">
+
+        <label>습득 날짜</label>
+        <input type="date" id="editFoundDate" required>
+
+        <button type="submit">수정 완료</button>
+        <button type="button" id="cancelButton">취소</button>
+    </form>
+
+    <input type="hidden" id="csrf" th:value="${_csrf.token}">
+
+    <script>
+        // URL에서 foundId 가져오기
+        const path = window.location.pathname;
+        const foundId = path.split("/")[3];
+
+        // CSRF 토큰 가져오기
+        const csrfToken = document.getElementById("csrf").value;
+
+        // 습득물 정보 가져오기
+        let foundItemData;
+
+        // 습득물 상세 조회
+        async function loadFoundItem() {
+
+            const response = await fetch("/found/items/" + foundId);
+
+            if (!response.ok) {
+                document.getElementById("foundItem").innerHTML =
+                    `<tr>
+                         <td colspan="2">습득물을 불러오지 못했습니다.</td>
+                     </tr>`;
+                return;
+            }
+
+            const data = await response.json();
+            foundItemData = data;
+
+            // 습득물 정보 출력
+            const foundItem = document.getElementById("foundItem");
+
+            foundItem.innerHTML = `
+                    <tr>
+                        <th>제목</th>
+                        <td>${data.title}</td>
+                    </tr>
+                    <tr>
+                        <th>카테고리</th>
+                        <td>${data.category}</td>
+                    </tr>
+                    <tr>
+                        <th>습득 장소</th>
+                        <td>${data.foundPlace}</td>
+                    </tr>
+                    <tr>
+                        <th>특징</th>
+                        <td>${data.feature}</td>
+                    </tr>
+                    <tr>
+                        <th>습득 날짜</th>
+                        <td>${data.foundDate}</td>
+                    </tr>
+                `;
+        }
+
+        // 수정 버튼 클릭 이벤트 등록
+        document.getElementById("editButton").addEventListener("click", function() {
+
+            if(!foundItemData){
+                return;
+            }
+
+            document.getElementById("editTitle").value = foundItemData.title;
+            document.getElementById("editCategory").value = foundItemData.category;
+            document.getElementById("editFoundPlace").value = foundItemData.foundPlace;
+            document.getElementById("editFeature").value = foundItemData.feature;
+            document.getElementById("editFoundDate").value = foundItemData.foundDate;
+
+            document.getElementById("editForm").hidden = false;
+        });
+
+        // 수정 취소
+        document.getElementById("cancelButton").addEventListener("click", function() {
+            document.getElementById("editForm").hidden = true;
+        });
+
+        // 게시물 수정
+        document.getElementById("editForm").addEventListener("submit", async function(e) {
+
+            e.preventDefault();
+
+            const requestData = {
+                title: document.getElementById("editTitle").value,
+                category: document.getElementById("editCategory").value,
+                foundPlace: document.getElementById("editFoundPlace").value,
+                feature: document.getElementById("editFeature").value,
+                foundDate: document.getElementById("editFoundDate").value
+            };
+
+            const response = await fetch("/found/items/" + foundId, {
+                method: "PUT",
+
+                headers: {
+                    "Content-Type": "application/json",
+                    "X-CSRF-TOKEN": csrfToken
+                },
+
+                body: JSON.stringify(requestData)
+            });
+
+            if (response.ok) {
+                alert("게시물이 수정되었습니다.");
+                document.getElementById("editForm").hidden = true;
+                loadFoundItem();
+            }
+            else {
+                alert("수정에 실패했습니다: " + response.status);
+            }
+        });
+
+        // 게시물 삭제
+        document.getElementById("deleteButton").addEventListener("click", async function() {
+
+            if (!confirm("정말 게시물을 삭제하시겠습니까?")) {
+                return;
+            }
+
+            const response = await fetch("/found/items/" + foundId, {
+                method: "DELETE",
+
+                headers: {
+                    "X-CSRF-TOKEN": csrfToken
+                }
+            });
+
+            if (response.ok) {
+                alert("게시물이 삭제되었습니다.");
+                window.history.back();
+            }
+            else {
+                alert("삭제에 실패했습니다: " + response.status);
+            }
+        });
+
+        loadFoundItem();
+
+    </script>
+</body>
+</html>

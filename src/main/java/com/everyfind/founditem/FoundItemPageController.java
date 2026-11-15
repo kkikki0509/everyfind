@@ -10,4 +10,9 @@ public class FoundItemPageController {
     public String foundItemPage() {
         return "found-item-form";
     }
+
+    @GetMapping("/found/items/{foundId}/page")
+    public String foundItemDetailPage() {
+        return "found-detail";
+    }
 }
