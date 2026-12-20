@@ -123,7 +123,7 @@ public class MatchService {
         score += calculateKeywordScore(lostItem.getFeature(), foundItem.getFeature()) * 25; // 세부 특징
         score += calculateKeywordScore(lostItem.getTitle(), foundItem.getTitle()) * 10; // 제목
 
-        return score;
+        return (score / 80) * 100;
     }
 
     /* 후보 결과 생성 */
