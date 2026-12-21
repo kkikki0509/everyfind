@@ -9,7 +9,7 @@
 - Frontend: HTML5, CSS3, JavaScript, Thymeleaf
 
 ## 회고록(상세 설명)
-[회고록 보기](./RETROSPECTIVE.md)
+[회고록 보기](https://github.com/kkikki0509/Project-Retrospective/blob/2c95d1b8288a81d93178f4f1e38a6b357d531618/EveryFind%20Project.md)
 
 ## 주요 기능 및 구현
 - 회원가입 및 학교 이메일 인증
