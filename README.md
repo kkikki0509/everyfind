@@ -33,16 +33,17 @@
 - 매칭 확정
   - 사용자가 추천 후보 목록에서 매칭을 직접 확정하면 분실물 상태를 `LOST`에서 `FOUND`로 변경
 
-## 실행 화면
+## 주요 실행 화면
 
 ### 회원가입 및 이메일 인증
 <img width="959" height="450" alt="image" src="https://github.com/user-attachments/assets/6dbf1732-8d57-45c6-8d79-287719f8fbd7" />
 
 ### 자동 매칭 후보 추천 (`LOST`)
-<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/bd1a242a-959a-4035-9d6c-9712b6a7e4db" />
+<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/9f579841-26fe-43bc-bfee-c8536c9b58b8" />
 
 ### 매칭 확정 후 상태 변경 (`FOUND`)
-<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/bf30b9bf-2925-4be1-b54f-ec127929d375" />
+<img width="1920" height="1032" alt="image" src="https://github.com/user-attachments/assets/a90a6a5f-376f-4a53-82d0-279845a195c5" />
+
 
 ## DB 구조
 | 테이블명 | 주요 컬럼 |
